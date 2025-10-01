@@ -1,8 +1,13 @@
-# Vision Transformer (ViT) pour le clustering d’images e-commerce
+# POC - Veille technologique : Vision Transformer (ViT) & Attention Rollout en Computer Vision
 
 ## Introduction
 Ce projet s’inscrit dans une démarche de **veille technologique** en **Computer Vision**.  
 L’objectif est d’évaluer une approche récente, les **Vision Transformers (ViT)**, et de la comparer à des techniques **classiques** (SIFT) et **deep learning (VGG16)** pour le **clustering non supervisé d’images e-commerce**.  
+
+Un intérêt majeur des ViT réside dans leur **mécanisme d’attention multi-têtes**, qui permet non seulement de capturer des relations **globales** dans l’image, mais aussi d’offrir une **interprétabilité** grâce à l’**Attention Rollout** : une méthode permettant de visualiser les zones de l’image sur lesquelles le modèle se concentre lors de l’analyse.  
+
+![objectif](images/objectif.png)
+
 
 Le dataset utilisé contient **1 500 images** issues de la plateforme **Flipkart**, regroupées en **7 méta-catégories** :  
 - Home Decor  
@@ -13,8 +18,7 @@ Le dataset utilisé contient **1 500 images** issues de la plateforme **Flipkart
 - Kitchen and Dining  
 - Beauty and Personal Care  
 
-![objectif](images/objectif.png)
-
+![exemple](images/exemple.png)
 ---
 
 ## Techniques utilisées
@@ -38,7 +42,7 @@ Le dataset utilisé contient **1 500 images** issues de la plateforme **Flipkart
 | `VGG16 embeddings`     | 0,451  |
 | **`Vision Transformer`** | **0,671** |
 
-👉 **ViT surpasse largement SIFT et VGG16** grâce à sa capacité à capturer les relations globales via l’auto-attention.  
+**ViT surpasse largement SIFT et VGG16** grâce à sa capacité à capturer les relations globales via l’auto-attention.  
 
 ![cluster_vit](images/cluster_vit.png)
 
@@ -58,7 +62,7 @@ Le dataset utilisé contient **1 500 images** issues de la plateforme **Flipkart
 - 1 500 images regroupées en 7 catégories.  
 - Redimensionnement et normalisation des pixels.  
 
----
+![distribution](images/distribution.png)
 
 **2. Extraction de représentations**
 
@@ -78,14 +82,15 @@ Le dataset utilisé contient **1 500 images** issues de la plateforme **Flipkart
   - Réduction de dimension avec **PCA**, puis clustering par `KMeans`.  
   - Résultat : **ARI ≈ 0,67**, meilleure séparation des catégories.  
 
----
+![archi](images/archi_vit.png)
 
 **3. Interprétabilité**
 - **Attention Rollout** utilisé pour agréger les poids d’attention.  
 - Visualisation des zones d’images mises en avant par le modèle.  
 - Insight : ViT apprend à se concentrer sur des parties discriminantes des produits (ex. cadran pour les montres, packaging pour les cosmétiques).  
 
-![attention](images/attention.png)
+![attention_1](images/attention_1.png) ![attention_2](images/attention_2.png)
+![attention_3](images/attention_3.png) ![attention_4](images/attention_4.png)
 
 ---
 
@@ -97,7 +102,7 @@ Le dataset utilisé contient **1 500 images** issues de la plateforme **Flipkart
 **Améliorations possibles :**
 - Fine-tuning de ViT sur le dataset Flipkart.  
 - Data augmentation pour enrichir la diversité des images.  
-- Test d’autres méthodes de clustering (`DBSCAN`, `HDBSCAN`, `DeepCluster`, `SwAV`).  
+- Test d’autres méthodes de clustering (`DBSCAN`, `HDBSCAN`).  
 - Comparaison avec d’autres architectures récentes (Swin Transformer, DeiT).  
 
 ---
