@@ -19,7 +19,7 @@ Le dataset utilisé contient **1 500 images** issues de la plateforme **Flipkart
 - Beauty and Personal Care  
 
 ![exemple](images/exemple.png)
----
+
 
 ## Techniques utilisées
 
@@ -31,7 +31,7 @@ Le dataset utilisé contient **1 500 images** issues de la plateforme **Flipkart
 3. **Transformers visuels**
    - `Vision Transformer (ViT)` pré-entraîné (`vit-base-patch16-224` – Hugging Face)
 
----
+
 
 ## Résultats clés
 
@@ -46,7 +46,6 @@ Le dataset utilisé contient **1 500 images** issues de la plateforme **Flipkart
 
 ![cluster_vit](images/cluster_vit.png)
 
----
 
 ## Technologies et outils
 - **Computer Vision** : `OpenCV (SIFT)`, `TensorFlow / Keras (VGG16)`, `transformers (ViT Hugging Face)`  
@@ -54,7 +53,7 @@ Le dataset utilisé contient **1 500 images** issues de la plateforme **Flipkart
 - **Visualisation** : `matplotlib`, `seaborn`, `plotly`  
 - **Interprétabilité** : Attention Rollout (poids d’attention dans ViT)  
 
----
+
 
 ## Méthodologie
 
@@ -92,7 +91,6 @@ Le dataset utilisé contient **1 500 images** issues de la plateforme **Flipkart
 ![attention_1](images/attention_1.png) ![attention_2](images/attention_2.png)
 ![attention_3](images/attention_3.png) ![attention_4](images/attention_4.png)
 
----
 
 ## Limites et pistes d’amélioration
 - Dataset limité en taille (**1 500 images seulement**).  
@@ -105,15 +103,14 @@ Le dataset utilisé contient **1 500 images** issues de la plateforme **Flipkart
 - Test d’autres méthodes de clustering (`DBSCAN`, `HDBSCAN`).  
 - Comparaison avec d’autres architectures récentes (Swin Transformer, DeiT).  
 
----
 
 ## Contenu du repository
 
-Le repository contient les éléments principaux produits pour le projet :  
+Le repository contient les éléments principaux produits dans le cadre du POC :  
 
-- `notebook_SIFT.ipynb` : extraction des descripteurs locaux et clustering `BoVW`.  
-- `notebook_VGG16.ipynb` : extraction des embeddings CNN et clustering supervisé.  
-- `notebook_ViT.ipynb` : extraction des embeddings ViT, clustering et visualisation des poids d’attention.  
-- `presentation.pdf` : support synthétique présentant les résultats et la comparaison des approches.  
+- `notebook_POC.ipynb` : implémentation de l’approche Vision Transformer (ViT) pour le clustering d’images e-commerce, incluant l’analyse des embeddings et la visualisation par Attention Rollout.  
+- `note_methodologique_POC.pdf` : note méthodologique (10 pages) présentant la preuve de concept, la démarche suivie et la mise en perspective avec d’autres approches (SIFT, VGG16).  
+- `presentation.pdf` : support de présentation pour la soutenance (≈30 slides), synthétisant les résultats et la comparaison des approches.  
+- `images/` : dossier contenant les visuels générés pour l’analyse et la présentation.  
+- `README.md` : description du projet et des résultats.  
 
----
